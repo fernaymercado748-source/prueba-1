@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mundial 2026 - Calendario Oficial</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+        body { font-family: 'Poppins', sans-serif; background-color: #f3f4f6; }
+        .match-card { transition: transform 0.2s; }
+        .match-card:hover { transform: scale(1.02); }
+        .tab-active { border-bottom: 4px solid #10b981; color: #10b981; }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="bg-indigo-900 text-white p-6 shadow-lg">
+        <div class="container mx-auto flex justify-between items-center">
+            <h1 class="text-2xl font-bold flex items-center gap-2">
+                <i class="fas fa-trophy text-yellow-400"></i> MUNDIAL 2026
+            </h1>
+            <span class="bg-indigo-700 px-3 py-1 rounded-full text-sm">Fase de Grupos</span>
+        </div>
+    </header>
+
+    <!-- Navegación de Grupos -->
+    <nav class="bg-white shadow-md sticky top-0 z-10">
+        <div class="container mx-auto flex overflow-x-auto p-4 gap-6 no-scrollbar">
+            <button onclick="filterMatches('todos')" class="font-semibold text-gray-600 hover:text-indigo-600 whitespace-nowrap">Todos</button>
+            <button onclick="filterMatches('A')" class="font-semibold text-gray-600 hover:text-indigo-600">Grupo A</button>
+            <button onclick="filterMatches('B')" class="font-semibold text-gray-600 hover:text-indigo-600">Grupo B</button>
+            <button onclick="filterMatches('C')" class="font-semibold text-gray-600 hover:text-indigo-600">Grupo C</button>
+            <button onclick="filterMatches('D')" class="font-semibold text-gray-600 hover:text-indigo-600">Grupo D</button>
+        </div>
+    </nav>
+
+    <!-- Buscador -->
+    <div class="container mx-auto p-4">
+        <input type="text" id="searchInput" placeholder="Buscar país..." class="w-full p-3 rounded-lg border border-gray-300 shadow-sm focus:ring-2 focus:ring-indigo-500 outline-none">
+    </div>
+
+    <!-- Lista de Partidos -->
+    <main class="container mx-auto p-4">
+        <div id="matchesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Los partidos se cargan aquí con JS -->
+        </div>
+    </main>
+
+    <script>
+        // Datos de ejemplo (Simulando el Mundial 2026)
+        const matches = [
+            { id: 1, grupo: 'A', local: 'México', visitante: 'EE.UU.', fecha: '2026-06-11', hora: '18:00', estadio: 'Estadio Azteca' },
+            { id: 2, grupo: 'A', local: 'Canadá', visitante: 'Nigeria', fecha: '2026-06-11', hora: '20:00', estadio: 'BMO Field' },
+            { id: 3, grupo: 'B', local: 'Argentina', visitante: 'España', fecha: '2026-06-12', hora: '15:00', estadio: 'MetLife Stadium' },
+            { id: 4, grupo: 'B', local: 'Francia', visitante: 'Marruecos', fecha: '2026-06-12', hora: '21:00', estadio: 'SoFi Stadium' },
+            { id: 5, grupo: 'C', local: 'Brasil', visitante: 'Japón', fecha: '2026-06-13', hora: '14:00', estadio: 'Hard Rock Stadium' },
+            { id: 6, grupo: 'D', local: 'Colombia', visitante: 'Alemania', fecha: '2026-06-13', hora: '17:00', estadio: 'Estadio BBVA' },
+        ];
+
+        function displayMatches(data) {
+            const grid = document.getElementById('matchesGrid');
+            grid.innerHTML = '';
+
+            data.forEach(match => {
+                grid.innerHTML += `
+                    <div class="match-card bg-white rounded-xl shadow-md overflow-hidden border-l-8 border-indigo-500">
+                        <div class="p-4">
+                            <div class="flex justify-between text-xs text-gray-500 mb-2">
+                                <span>GRUPO ${match.grupo}</span>
+                                <span><i class="far fa-calendar-alt"></i> ${match.fecha}</span>
+                            </div>
+                            <div class="flex items-center justify-between my-4">
+                                <div class="text-center w-1/3">
+                                    <div class="text-3xl mb-1">🚩</div>
+                                    <p class="font-bold text-gray-800">${match.local}</p>
+                                </div>
+                                <div class="text-xl font-black text-indigo-900">VS</div>
+                                <div class="text-center w-1/3">
+                                    <div class="text-3xl mb-1">🏳️</div>
+                                    <p class="font-bold text-gray-800">${match.visitante}</p>
+                                </div>
+                            </div>
+                            <div class="mt-4 pt-3 border-t border-gray-100 flex justify-between items-center text-sm">
+                                <span class="text-gray-600"><i class="fas fa-map-marker-alt"></i> ${match.estadio}</span>
+                                <span class="bg-gray-200 py-1 px-3 rounded font-bold">${match.hora}</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function filterMatches(grupo) {
+            if(grupo === 'todos') {
+                displayMatches(matches);
+            } else {
+                const filtered = matches.filter(m => m.grupo === grupo);
+                displayMatches(filtered);
+            }
+        }
+
+        // Buscador en tiempo real
+        document.getElementById('searchInput').addEventListener('input', (e) => {
+            const term = e.target.value.toLowerCase();
+            const filtered = matches.filter(m => 
+                m.local.toLowerCase().includes(term) || 
+                m.visitante.toLowerCase().includes(term)
+            );
+            displayMatches(filtered);
+        });
+
+        // Carga inicial
+        displayMatches(matches);
+    </script>
+</body>
+</html>
